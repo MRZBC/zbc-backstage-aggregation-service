@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: zbc-backstage-aggregation-service
+  output:
+    ansi:
+      enabled: ALWAYS
+  jackson:
+    serialization:
+      write-dates-as-timestamps: true
+    time-zone: GMT+8
+  mvc:
+    throw-exception-if-no-handler-found: true
+    async:
+      request-timeout: 120000
+logging:
+  level:
+    root: DEBUG
+    org:
+      springframework:
+        web:
+          servlet:
+            NoHandlerFoundException: OFF
+  file:
+    name: ${user.home}/logs/${spring.application.name}
+
+server:
+  port: 20002
+
+zbc:
+  dubbo:
+    port: 10887
+
+dubbo:
+  consumer:
+    check: false
+
+aliyun:
+  afs:
+    access-key-id: fake-access-key
+    access-key-secret: fake-access-secret
+    app-key: fake-app-key

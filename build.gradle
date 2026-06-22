@@ -1,0 +1,70 @@
+buildscript {
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+        maven { url 'https://maven.aliyun.com/repository/spring-plugin' }
+    }
+}
+
+allprojects {
+    apply plugin: 'java'
+    apply plugin: 'idea'
+    apply plugin: 'maven-publish'
+    apply plugin: 'distribution'
+
+    group = "${projectGroup}"
+    version = "${projectVersion}"
+    sourceCompatibility = 8
+    compileJava.options.encoding = "UTF-8"
+    compileTestJava.options.encoding = "UTF-8"
+
+    // 根据环境变量替换版本后缀
+    String buildVersion = "${productBuildVersion}"
+    if (buildVersion == "RELEASE") {
+        version = version.replace("SNAPSHOT", "RELEASE")
+    } else if (buildVersion == "ALPHA") {
+        version = version.replace("SNAPSHOT", "ALPHA")
+    }
+    project.version = version
+
+    repositories {
+        mavenLocal()
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url 'https://repo1.maven.org/maven2/' }
+        maven { url 'https://repo.spring.io/release' }
+        if (publishRepoUrl.startsWith("http")) {
+            maven {
+                credentials {
+                    username publishUsername
+                    password publishPassword
+                }
+                url publishRepoUrl
+            }
+        }
+    }
+
+    task sourcesJar(type: Jar) {
+        from sourceSets.main.allJava
+        archiveClassifier.set('sources')
+    }
+
+    task javadocJar(type: Jar) {
+        from javadoc
+        archiveClassifier.set('javadoc')
+    }
+
+    javadoc {
+        options.encoding = 'UTF-8'
+        options.charSet = 'UTF-8'
+        options.addStringOption('Xdoclint:none', '-quiet')
+        failOnError = false
+        if (JavaVersion.current().isJava9Compatible()) {
+            options.addBooleanOption('html5', true)
+        }
+    }
+}
+
+subprojects {
+    dependencies {
+        implementation 'com.zbc.service:zbc-common:0.0.1-SNAPSHOT'
+    }
+}

@@ -1,0 +1,43 @@
+spring:
+  resources:
+    add-mappings: false
+  servlet:
+    multipart:
+      max-request-size: 150MB
+      max-file-size: 100MB
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    database: ${REDIS_DATABASE:0}
+    password: ${REDIS_PASSWORD:}
+    timeout: 3000
+
+dubbo:
+  registry:
+    address: ${DUBBO_REGISTRY_ADDRESS:zookeeper://localhost:2181}
+    check: false
+  application:
+    name: ${spring.application.name}
+    qos-enable: false
+    serialize-check-status: WARN
+    check-serializable: false
+  consumer:
+    timeout: 60000
+    check: false
+  protocol:
+    port: ${zbc.dubbo.port}
+
+ignored:
+  urls:
+    - /back-api/v1/manager/login
+
+############## Sa-Token ##############
+sa-token:
+  token-name: satoken
+  timeout: 28800
+  active-timeout: -1
+  is-concurrent: true
+  is-share: true
+  token-style: uuid
+  is-log: true
+  jwt-secret-key: ${JWT_SECRET_KEY:your-jwt-secret-key-here}

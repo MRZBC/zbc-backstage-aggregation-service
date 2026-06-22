@@ -1,0 +1,3 @@
+rootProject.name = 'zbc-backstage-aggregation-service'
+include 'zbc-backstage-aggregation-service-core'
+
