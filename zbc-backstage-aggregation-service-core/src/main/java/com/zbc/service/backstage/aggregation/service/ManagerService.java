@@ -12,7 +12,7 @@ import com.zbc.service.user.domain.dto.ManagerDTO;
 import com.zbc.service.user.domain.dto.ManagerDetailDTO;
 import com.zbc.service.user.domain.request.*;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 
 public interface ManagerService {

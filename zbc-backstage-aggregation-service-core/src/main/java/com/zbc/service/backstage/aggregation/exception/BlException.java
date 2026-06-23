@@ -7,7 +7,7 @@ import com.zbc.service.user.common.domain.base.APIResponse;
 import com.zbc.service.user.common.domain.base.PageRequest;
 import com.zbc.service.user.common.enums.SystemErrorEnum;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 /**
